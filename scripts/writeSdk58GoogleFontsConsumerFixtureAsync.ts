@@ -1,14 +1,14 @@
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-export async function writeSdk57GoogleFontsConsumerFixtureAsync(
+export async function writeSdk58GoogleFontsConsumerFixtureAsync(
   consumerRoot: string,
   candidatePath: string,
   platform: PlatformProjection,
-  surfaceDependencies: Readonly<Record<string, string>>,
+  consumerDependencies: Readonly<Record<string, string>>,
 ): Promise<void> {
   await Promise.all([
-    writeConsumerPackageAsync(consumerRoot, candidatePath, platform, surfaceDependencies),
+    writeConsumerPackageAsync(consumerRoot, candidatePath, platform, consumerDependencies),
     writeConsumerConfigAsync(consumerRoot),
     writeConsumerSourceAsync(consumerRoot),
   ]);
@@ -29,7 +29,7 @@ async function writeConsumerPackageAsync(
   consumerRoot: string,
   candidatePath: string,
   platform: PlatformProjection,
-  surfaceDependencies: Readonly<Record<string, string>>,
+  consumerDependencies: Readonly<Record<string, string>>,
 ): Promise<void> {
   const platformDependencies = Object.fromEntries(
     [
@@ -40,17 +40,15 @@ async function writeConsumerPackageAsync(
     ].map((dependency) => [dependency.name, dependency.version]),
   );
   const packageJson = {
-    name: 'expo-google-fonts-sdk57-acceptance',
+    name: 'expo-google-fonts-sdk58-acceptance',
     version: '0.0.0',
     private: true,
     type: 'module',
     main: 'expo-router/entry',
     dependencies: {
-      ...surfaceDependencies,
+      ...consumerDependencies,
       ...platformDependencies,
-      '@ankhorage/orchestrator': '0.3.1',
       '@ankhorage/orchestrator-module-expo-google-fonts': `file:${candidatePath}`,
-      '@ankhorage/runtime': '2.2.0',
     },
     devDependencies: {
       [platform.tooling.reactTypes.name]: platform.tooling.reactTypes.version,

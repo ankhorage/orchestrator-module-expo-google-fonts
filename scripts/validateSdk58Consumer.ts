@@ -4,8 +4,8 @@ import path from 'node:path';
 
 import { EXPO_PLATFORM } from '@ankhorage/expo-runtime/platform';
 
-import { assertSdk57GoogleFontsConsumerAsync } from './assertSdk57GoogleFontsConsumerAsync';
-import { writeSdk57GoogleFontsConsumerFixtureAsync } from './writeSdk57GoogleFontsConsumerFixtureAsync';
+import { assertSdk58GoogleFontsConsumerAsync } from './assertSdk58GoogleFontsConsumerAsync';
+import { writeSdk58GoogleFontsConsumerFixtureAsync } from './writeSdk58GoogleFontsConsumerFixtureAsync';
 
 interface CommandOptions {
   readonly capture?: boolean;
@@ -32,6 +32,8 @@ interface PackageManifest {
 }
 
 interface ExpectedPackageGraph {
+  readonly orchestratorRequirement: string;
+  readonly runtimePeerRequirement: string;
   readonly runtime: PackageIdentity;
   readonly runtimeRequirement: string;
   readonly surface: PackageIdentity;
@@ -49,9 +51,9 @@ interface PlatformProjection {
 }
 
 const repositoryRoot = path.resolve(import.meta.dir, '..');
-const scratchRoot = await mkdtemp(path.join(tmpdir(), 'expo-google-fonts-sdk57-'));
+const scratchRoot = await mkdtemp(path.join(tmpdir(), 'expo-google-fonts-sdk58-'));
 const candidatePackageName = '@ankhorage/orchestrator-module-expo-google-fonts';
-const releasedSurfaceSpecifier = '@ankhorage/surface@3.3.0';
+const releasedSurfaceSpecifier = '@ankhorage/surface@9.9.1';
 
 try {
   const candidateDirectory = path.join(scratchRoot, 'candidate');
@@ -68,6 +70,11 @@ try {
   );
   const surfacePackage = await readReleasedPackageManifestAsync(releasedSurfaceSpecifier);
   const expectedPackages: ExpectedPackageGraph = {
+    orchestratorRequirement: requireVersion(
+      repositoryPackage.dependencies,
+      '@ankhorage/orchestrator',
+    ),
+    runtimePeerRequirement: requireVersion(runtimePackage.peerDependencies, '@ankhorage/runtime'),
     runtime: requirePackageIdentity(runtimePackage, '@ankhorage/expo-runtime'),
     runtimeRequirement: requireVersion(repositoryPackage.dependencies, '@ankhorage/expo-runtime'),
     surface: requirePackageIdentity(surfacePackage, '@ankhorage/surface'),
@@ -76,19 +83,25 @@ try {
     ...surfacePackage.peerDependencies,
     [expectedPackages.surface.name]: expectedPackages.surface.version,
   };
+  const consumerDependencies = {
+    ...surfaceDependencies,
+    '@ankhorage/orchestrator': expectedPackages.orchestratorRequirement,
+    '@ankhorage/runtime': expectedPackages.runtimePeerRequirement,
+  };
   const expectedPlatform = createPlatformProjection();
-  await writeSdk57GoogleFontsConsumerFixtureAsync(
+  await writeSdk58GoogleFontsConsumerFixtureAsync(
     consumerRoot,
     candidate.path,
     expectedPlatform,
-    surfaceDependencies,
+    consumerDependencies,
   );
   await runAsync('bun', ['install'], consumerRoot);
+  await runAsync('bunx', ['expo', 'install', '--fix'], consumerRoot);
   await assertReleasedPlatformAsync(consumerRoot, expectedPlatform);
 
   await writeApplyScriptAsync(consumerRoot);
   await runAsync('bun', ['apply-module.ts'], consumerRoot);
-  await assertSdk57GoogleFontsConsumerAsync({
+  await assertSdk58GoogleFontsConsumerAsync({
     candidate,
     consumerRoot,
     expectedPackages,
@@ -105,7 +118,7 @@ try {
   await prebuildAndAssertAsync(consumerRoot, 'android');
   await prebuildAndAssertAsync(consumerRoot, 'ios');
 
-  console.log('SDK 57 packed Google Fonts consumer acceptance passed for Web, Android, and iOS.');
+  console.log('SDK 58 packed Google Fonts consumer acceptance passed for Web, Android, and iOS.');
 } finally {
   await rm(scratchRoot, { recursive: true, force: true });
 }
@@ -250,7 +263,12 @@ async function runAsync(
 ): Promise<string> {
   const process = Bun.spawn([command, ...args], {
     cwd,
-    env: { ...Bun.env, CI: '1', ...options.env },
+    env: {
+      ...Bun.env,
+      CI: '1',
+      __UNSAFE_EXPO_HOME_DIRECTORY: path.join(scratchRoot, 'expo-home'),
+      ...options.env,
+    },
     stdout: options.capture ? 'pipe' : 'inherit',
     stderr: 'inherit',
   });
