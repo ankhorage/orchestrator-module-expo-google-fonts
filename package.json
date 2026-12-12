@@ -1,7 +1,7 @@
 {
   "license": "MIT",
   "name": "@ankhorage/orchestrator-module-expo-google-fonts",
-  "version": "0.2.40",
+  "version": "0.2.41",
   "description": "Expo Google Fonts module for @ankhorage/orchestrator.",
   "type": "module",
   "main": "./dist/index.js",
