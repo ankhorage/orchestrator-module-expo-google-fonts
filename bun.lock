@@ -5,7 +5,7 @@
     "": {
       "name": "@ankhorage/orchestrator-module-expo-google-fonts",
       "dependencies": {
-        "@ankhorage/expo-runtime": "^9.0.16",
+        "@ankhorage/expo-runtime": "^9.0.17",
         "@ankhorage/orchestrator": "^0.4.6",
       },
       "devDependencies": {
