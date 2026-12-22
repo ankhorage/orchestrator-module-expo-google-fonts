@@ -1,5 +1,11 @@
 # @ankhorage/orchestrator-module-expo-google-fonts
 
+## 0.2.160
+
+### Patch Changes
+
+- 71c785e: Update dependencies: `@ankhorage/expo-runtime`.
+
 ## 0.2.159
 
 ### Patch Changes
