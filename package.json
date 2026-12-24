@@ -57,7 +57,7 @@
     "knip:check": "ankhorage-knip"
   },
   "dependencies": {
-    "@ankhorage/expo-runtime": "^11.1.25",
+    "@ankhorage/expo-runtime": "^11.1.26",
     "@ankhorage/orchestrator": "^0.4.6"
   },
   "devDependencies": {
