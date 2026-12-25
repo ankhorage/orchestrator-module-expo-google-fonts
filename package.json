@@ -45,6 +45,24 @@
     "CHANGELOG.md",
     "LICENSE"
   ],
+  "ankh": {
+    "ciImpact": {
+      "complete": {
+        "smoke": true
+      },
+      "suites": [
+        {
+          "kind": "smoke",
+          "script": "validate:sdk58-consumer",
+          "execution": "external",
+          "paths": [
+            "src/**",
+            "templates/**"
+          ]
+        }
+      ]
+    }
+  },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json",
     "devtools:changeset:create": "ankh devtools changeset create",
