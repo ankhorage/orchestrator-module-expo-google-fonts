@@ -1,19 +1,7 @@
 {
-  "license": "MIT",
   "name": "@ankhorage/orchestrator-module-expo-google-fonts",
   "version": "0.2.181",
   "description": "Expo Google Fonts module for @ankhorage/orchestrator.",
-  "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "homepage": "https://github.com/ankhorage/orchestrator-module-expo-google-fonts#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/orchestrator-module-expo-google-fonts/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ankhorage/orchestrator-module-expo-google-fonts.git"
-  },
   "keywords": [
     "ankhorage",
     "expo",
@@ -23,14 +11,23 @@
     "react-native",
     "typescript"
   ],
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/orchestrator-module-expo-google-fonts#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/orchestrator-module-expo-google-fonts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ankhorage/orchestrator-module-expo-google-fonts/issues"
+  },
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
-  "files": [
-    "dist",
-    "templates",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE"
-  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -41,33 +38,38 @@
       "default": "./dist/host.js"
     }
   },
+  "files": [
+    "dist",
+    "templates",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
+    "docs": "ankhorage-prettier --check README.md",
     "test": "bun test",
     "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json",
-    "validate:sdk58-consumer": "bun scripts/validateSdk58Consumer.ts",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
-    "docs": "ankhorage-prettier --check README.md",
-    "changeset": "ankhorage-changeset",
-    "version-packages": "ankhorage-changeset version",
-    "knip:check": "ankhorage-knip"
+    "validate:sdk58-consumer": "bun scripts/validateSdk58Consumer.ts"
   },
   "dependencies": {
     "@ankhorage/expo-runtime": "^11.1.29",
     "@ankhorage/orchestrator": "^0.4.6"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.11.3",
+    "@ankhorage/ankh": "^0.13.50",
+    "@ankhorage/devtools": "^3.4.42",
     "@types/bun": "^1.4.5",
     "@types/node": "^24.13.3",
     "typescript": "~6.0.3"
-  },
-  "packageManager": "bun@1.4.5",
-  "publishConfig": {
-    "access": "public"
   }
 }

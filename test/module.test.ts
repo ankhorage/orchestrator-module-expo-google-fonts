@@ -1,9 +1,9 @@
+import { describe, expect, test } from 'bun:test';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { EXPO_PLATFORM } from '@ankhorage/expo-runtime/platform';
 import type { WriteFilesAction } from '@ankhorage/orchestrator';
-import { describe, expect, test } from 'bun:test';
 
 import { EXPO_GOOGLE_FONTS_MODULE_ID, expoGoogleFontsModule } from '../src/module';
 

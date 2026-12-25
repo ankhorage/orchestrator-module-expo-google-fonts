@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/@ankhorage/paradox@0.7.0/schema/paradox.config.schema.json",
+  "mode": "write",
+  "output": {
+    "dir": "docs"
+  }
+}
