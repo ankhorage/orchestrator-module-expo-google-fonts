@@ -64,7 +64,7 @@
 
     "@ankhorage/orchestrator": ["@ankhorage/orchestrator@0.4.6", "", { "dependencies": { "@ankhorage/ankh": "^0.13.3", "@ankhorage/capability": "^0.2.1", "@ankhorage/contracts": "^25.0.1" } }, "sha512-s/xTlIqwyCfz0L029jy6McZ2WdrftdLIT7UtfjPNR37kRzW2tiZb6HGuaxudaJCa3I88PLFbZ/W6fGs2LERYWQ=="],
 
-    "@ankhorage/permissions": ["@ankhorage/permissions@0.4.22", "", { "dependencies": { "@ankhorage/ankh": "^0.13.7", "@ankhorage/contracts": "^31.0.0" }, "peerDependencies": { "react": ">=18.2.0 || >=19.0.0" } }, "sha512-fdGPwyJmyu3+UoZPiJ26kJUEmowAbvkx15WY2weOcnZFsD8eJ3vUrOVZnbXPqIYIzikUG2Os2BL3G61llBiUhQ=="],
+    "@ankhorage/permissions": ["@ankhorage/permissions@0.4.23", "", { "dependencies": { "@ankhorage/ankh": "^0.13.7", "@ankhorage/contracts": "^31.1.0" }, "peerDependencies": { "react": ">=18.2.0 || >=19.0.0" } }, "sha512-3v9O6Se/x8Q2B6a3PZbA7445bWK8h9FHHrQiqPAwgHh6Jfo+tveQEklsSqzDUg3CNdGfMdoHkfgjA31q9wCNWw=="],
 
     "@ankhorage/project-detector": ["@ankhorage/project-detector@0.3.6", "", { "dependencies": { "@ankhorage/capability": "^0.2.1", "@ankhorage/contracts": "^26.0.0", "@ankhorage/utility": "^0.8.0", "minimatch": "^10.2.6", "yaml": "^2.9.1" }, "peerDependencies": { "@ankhorage/ankh": "^0.12.0" }, "optionalPeers": ["@ankhorage/ankh"], "bin": { "project-detector": "dist/cli/runAsync.js" } }, "sha512-REfNjd4BQDzvDMHCEKpzxt7lz42z2fzkJSfGk/E3xnoVQw3SVD9PbxiylOPWyR7w3+X8jPuBYy1zwb/CtqZOyw=="],
 
