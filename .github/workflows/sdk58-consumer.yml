@@ -14,9 +14,8 @@ concurrency:
   group: sdk58-consumer-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# Conservative full-run fallback: these suites overlap the whole package, so ankh.ciImpact
-# declares no suite ownership (declared suites would also run in the CI validate job).
-# Only documentation-only pull requests skip them; pushes to main always run everything.
+# validate:sdk58-consumer is declared as an external suite in package.json (ankh.ciImpact.suites).
+# It is skipped only when the planner says so; a missing decision runs it.
 jobs:
   packed-consumer:
     if: >-
@@ -54,5 +53,6 @@ jobs:
         run: bun ./node_modules/.bin/ankhorage-ci-impact plan
 
       - name: Validate packed Expo SDK 58 consumer
-        if: steps.impact.outputs.unit != 'skip'
+        if: >-
+          fromJSON(steps.impact.outputs.impact || '{}').jobs['validate:sdk58-consumer'].state != 'skipped'
         run: bun run validate:sdk58-consumer
