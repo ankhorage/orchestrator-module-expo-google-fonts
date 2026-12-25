@@ -46,8 +46,8 @@ describe('parseExpoGoogleFontsModuleConfig', () => {
           styles: ['italic', 'normal', 'italic'],
         },
         {
-          id: 'inter',
           family: 'Inter Duplicate',
+          id: 'inter',
         },
       ],
       activeFontId: 'inter',
@@ -68,8 +68,8 @@ describe('parseExpoGoogleFontsModuleConfig', () => {
     const result = parseExpoGoogleFontsModuleConfig({
       installedFonts: [
         {
-          id: '',
           family: 'Missing Id',
+          id: '',
         },
         {
           id: 'roboto',
@@ -87,8 +87,8 @@ describe('parseExpoGoogleFontsModuleConfig', () => {
     const result = parseExpoGoogleFontsModuleConfig({
       installedFonts: [
         {
-          id: 'inter',
           family: 'Inter',
+          id: 'inter',
         },
       ],
       activeFontId: 'roboto',

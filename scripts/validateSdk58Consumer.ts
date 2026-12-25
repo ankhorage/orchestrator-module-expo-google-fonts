@@ -5,7 +5,10 @@ import path from 'node:path';
 import { EXPO_PLATFORM } from '@ankhorage/expo-runtime/platform';
 
 import { assertSdk58GoogleFontsConsumerAsync } from './assertSdk58GoogleFontsConsumerAsync';
-import { writeSdk58GoogleFontsConsumerFixtureAsync } from './writeSdk58GoogleFontsConsumerFixtureAsync';
+import {
+  type PlatformProjection,
+  writeSdk58GoogleFontsConsumerFixtureAsync,
+} from './writeSdk58GoogleFontsConsumerFixtureAsync';
 
 interface CommandOptions {
   readonly capture?: boolean;
@@ -33,21 +36,10 @@ interface PackageManifest {
 
 interface ExpectedPackageGraph {
   readonly orchestratorRequirement: string;
-  readonly runtimePeerRequirement: string;
   readonly runtime: PackageIdentity;
+  readonly runtimePeerRequirement: string;
   readonly runtimeRequirement: string;
   readonly surface: PackageIdentity;
-}
-
-interface PlatformProjection {
-  readonly runtime: Readonly<Record<string, { readonly name: string; readonly version: string }>>;
-  readonly expoRouter: { readonly name: string; readonly version: string };
-  readonly metroRuntime: { readonly name: string; readonly version: string };
-  readonly requiredPeers: readonly { readonly name: string; readonly version: string }[];
-  readonly tooling: {
-    readonly reactTypes: { readonly name: string; readonly version: string };
-    readonly typescript: { readonly name: string; readonly version: string };
-  };
 }
 
 const repositoryRoot = path.resolve(import.meta.dir, '..');
@@ -183,7 +175,7 @@ async function assertReleasedPlatformAsync(
 
 async function exportAndAssertFontAsync(
   consumerRoot: string,
-  platform: 'web' | 'android' | 'ios',
+  platform: 'android' | 'ios' | 'web',
 ): Promise<void> {
   const outputDirectory = path.join(consumerRoot, `dist-${platform}`);
   await runAsync(

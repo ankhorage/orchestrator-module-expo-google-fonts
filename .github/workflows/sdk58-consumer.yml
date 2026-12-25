@@ -14,6 +14,9 @@ concurrency:
   group: sdk58-consumer-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Conservative full-run fallback: these suites overlap the whole package, so ankh.ciImpact
+# declares no suite ownership (declared suites would also run in the CI validate job).
+# Only documentation-only pull requests skip them; pushes to main always run everything.
 jobs:
   packed-consumer:
     if: >-
@@ -28,6 +31,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -42,5 +47,12 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Analyze test impact
+        id: impact
+        env:
+          ANKH_CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bun ./node_modules/.bin/ankhorage-ci-impact plan
+
       - name: Validate packed Expo SDK 58 consumer
+        if: steps.impact.outputs.unit != 'skip'
         run: bun run validate:sdk58-consumer

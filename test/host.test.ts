@@ -1,7 +1,6 @@
+import { describe, expect, test } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { describe, expect, test } from 'bun:test';
 
 import { expoGoogleFontsHostContribution } from '../src/host';
 import { EXPO_GOOGLE_FONTS_MODULE_ID, expoGoogleFontsModule } from '../src/index';

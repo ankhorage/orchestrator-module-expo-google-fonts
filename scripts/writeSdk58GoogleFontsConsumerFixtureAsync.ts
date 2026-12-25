@@ -14,11 +14,11 @@ export async function writeSdk58GoogleFontsConsumerFixtureAsync(
   ]);
 }
 
-interface PlatformProjection {
-  readonly runtime: Readonly<Record<string, { readonly name: string; readonly version: string }>>;
+export interface PlatformProjection {
   readonly expoRouter: { readonly name: string; readonly version: string };
   readonly metroRuntime: { readonly name: string; readonly version: string };
   readonly requiredPeers: readonly { readonly name: string; readonly version: string }[];
+  readonly runtime: Readonly<Record<string, { readonly name: string; readonly version: string }>>;
   readonly tooling: {
     readonly reactTypes: { readonly name: string; readonly version: string };
     readonly typescript: { readonly name: string; readonly version: string };

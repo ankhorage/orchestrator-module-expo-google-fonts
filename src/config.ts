@@ -1,25 +1,25 @@
 export interface ExpoGoogleFontConfigItem {
-  id: string;
   family: string;
-  weights?: number[];
+  id: string;
   styles?: string[];
+  weights?: number[];
 }
 
 export interface ExpoGoogleFontsModuleConfig {
+  activeFontId?: null | string;
   installedFonts?: ExpoGoogleFontConfigItem[];
-  activeFontId?: string | null;
 }
 
 export interface NormalizedExpoGoogleFontConfigItem {
-  id: string;
   family: string;
-  weights: number[];
+  id: string;
   styles: string[];
+  weights: number[];
 }
 
 export interface NormalizedExpoGoogleFontsModuleConfig {
+  activeFontId: null | string;
   installedFonts: NormalizedExpoGoogleFontConfigItem[];
-  activeFontId: string | null;
 }
 
 const DEFAULT_FONT_WEIGHTS = [400] as const;
