@@ -46,6 +46,7 @@
     "LICENSE"
   ],
   "ankh": {
+    "category": "expo-google-fonts",
     "ciImpact": {
       "complete": {
         "smoke": true
