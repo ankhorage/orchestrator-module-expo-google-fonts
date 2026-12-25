@@ -75,7 +75,7 @@
     "devtools:knip:check": "ankh devtools knip check",
     "devtools:lint:apply": "ankh devtools lint apply",
     "devtools:lint:check": "ankh devtools lint check",
-    "docs": "ankhorage-prettier --check README.md",
+    "docs": "ankhorage-prettier check README.md",
     "test": "bun test",
     "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json",
     "validate:sdk58-consumer": "bun scripts/validateSdk58Consumer.ts"
