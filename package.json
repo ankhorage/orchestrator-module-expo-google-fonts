@@ -86,7 +86,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.52",
-    "@ankhorage/devtools": "^3.4.60",
+    "@ankhorage/devtools": "^3.4.61",
     "@types/bun": "^1.4.5",
     "@types/node": "^24.13.3",
     "typescript": "~6.0.3"
