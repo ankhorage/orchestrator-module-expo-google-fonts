@@ -81,7 +81,7 @@
     "validate:sdk58-consumer": "bun scripts/validateSdk58Consumer.ts"
   },
   "dependencies": {
-    "@ankhorage/expo-runtime": "^11.1.34",
+    "@ankhorage/expo-runtime": "^11.1.35",
     "@ankhorage/orchestrator": "^0.4.6"
   },
   "devDependencies": {
