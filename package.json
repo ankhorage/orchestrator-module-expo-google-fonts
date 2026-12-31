@@ -85,8 +85,8 @@
     "@ankhorage/orchestrator": "^0.4.6"
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.69",
-    "@ankhorage/devtools": "^4.0.77",
+    "@ankhorage/ankh": "^0.13.70",
+    "@ankhorage/devtools": "^4.0.79",
     "@types/bun": "^1.4.5",
     "@types/node": "^24.13.3",
     "typescript": "~6.0.3"
